@@ -1,0 +1,35 @@
+Beauty Cosmetics Shop - Phase II
+================================
+
+تشغيل المشروع على Windows باستخدام XAMPP:
+
+1) فك الضغط عن مجلد beauty-shop داخل:
+   C:\\xampp\\htdocs\\beauty-shop
+
+2) افتح XAMPP Control Panel وشغّل Apache و MySQL.
+
+3) افتح:
+   http://localhost/phpmyadmin/
+   ثم Import واختر الملف:
+   beauty-shop/database/schema.sql
+   واضغط Go/Import.
+   الملف ينشئ قاعدة البيانات والجداول ويضيف المنتجات التجريبية.
+
+4) افتح config/database.php وتأكد من بيانات MySQL:
+   DB_HOST = 127.0.0.1
+   DB_NAME = beauty_cosmetics_shop
+   DB_USER = root
+   DB_PASS = ''
+   غيّرها فقط لو إعدادات MySQL عندك مختلفة.
+
+5) افتح الموقع:
+   http://localhost/beauty-shop/
+
+مهم:
+- لا تفتح index.html بالنقر المزدوج؛ يجب تشغيله عبر Apache/PHP.
+- يجب أن تكون إضافة PDO MySQL (pdo_mysql) مفعلة في PHP.
+- يوجد JSON AJAX للمنتجات والطلبات ورسائل Contact.
+- يوجد XML AJAX لتحميل تصنيفات المنتجات.
+- اختيار البطاقة للتجربة فقط. لا يتم إرسال أو تخزين رقم بطاقة أو CVV ولا توجد عملية دفع حقيقية.
+- السلة تبقى في localStorage، أما المنتجات والأسعار والطلبات ورسائل Contact فتُقرأ/تُحفظ عبر PHP وMySQL.
+- راجعي docs/Part2-Documentation.pdf لشرح التنفيذ والـ Database والـ AJAX وأسئلة المناقشة.
